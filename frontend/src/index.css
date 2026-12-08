@@ -1,0 +1,191 @@
+:root {
+  /* ========================================================
+     🎨 PALETA ARTESANAL: DULCES TENTACIONES
+  ======================================================== */
+  --color-bg: #FAF7F2;              /* Crema marfil cálido */
+  --color-blanco: #FFFFFF;
+  --color-primario: #D47A88;        /* Rosa empolvado / frambuesa suave */
+  --color-primario-hover: #BE6473;
+  --color-primario-light: #FDF0F2;
+  --color-secundario: #C58B5C;      /* Caramelo / Canela artesanal */
+  --color-texto: #2E1F27;           /* Chocolate / café oscuro profundo */
+  --color-texto-muted: #7E6C74;     /* Texto secundario suave */
+  --color-borde: #EFE4DC;           /* Bordes delicados */
+  
+  --shadow-sm: 0 2px 8px rgba(106, 50, 68, 0.06);
+  --shadow-md: 0 6px 20px rgba(106, 50, 68, 0.08);
+  --shadow-lg: 0 12px 32px rgba(106, 50, 68, 0.12);
+  
+  --fuente-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --fuente-serif: 'Playfair Display', Georgia, serif;
+
+  /* Retrocompatibilidad */
+  --text: var(--color-texto-muted);
+  --text-h: var(--color-texto);
+  --bg: var(--color-bg);
+  --border: var(--color-borde);
+  --code-bg: #F4EBE3;
+  --accent: var(--color-primario);
+  --shadow: var(--shadow-md);
+
+  font-family: var(--fuente-sans);
+  color: var(--color-texto);
+  background-color: var(--color-bg);
+}
+
+body {
+  font-family: var(--fuente-sans);
+  color: var(--color-texto);
+  background-color: var(--color-bg);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--fuente-serif);
+}
+
+/* =========================
+   PAQUETES (NETFLIX STYLE)
+========================= */
+
+.netflix-container {
+  padding: 20px;
+}
+
+.netflix-row {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  padding: 10px;
+  scroll-behavior: smooth;
+}
+
+.netflix-card {
+  min-width: 200px;
+  background: linear-gradient(145deg, #ffe4ec, #ffd6e8);
+  border: 1px solid rgba(255, 182, 193, 0.6);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 6px 15px rgba(255, 105, 180, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.netflix-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(255, 105, 180, 0.25);
+}
+
+.netflix-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.netflix-info {
+  padding: 8px;
+  text-align: center;
+  color: #6a1b4d;
+}
+
+.netflix-info p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: #b03a6b;
+}
+
+/* =========================
+   OVERLAY REFERENCIAS
+========================= */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 999;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* =========================
+   PANEL LATERAL REFERENCIAS
+========================= */
+
+.referencias-modal {
+  width: 280px;   /* 🔥 más compacto */
+  height: 100vh;
+  background: var(--bg);
+  padding: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  animation: slide 0.25s ease;
+  border-left: 1px solid var(--border);
+}
+
+/* animación */
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* scroll interno */
+.referencias-scroll {
+  height: calc(100% - 40px);
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* =========================
+   REFERENCIAS (ULTRA COMPACTAS)
+========================= */
+
+.ref-item {
+  display: flex;
+  gap: 6px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px;
+  margin-bottom: 6px;
+  transition: transform 0.2s ease;
+}
+
+.ref-item:hover {
+  transform: scale(1.02);
+}
+
+/* imagen más pequeña */
+.ref-img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* texto compacto real */
+.ref-text h5 {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-h);
+}
+
+.ref-text p {
+  margin: 2px 0;
+  font-size: 10px;
+  color: var(--text);
+}
+
+/* cerrar */
+.cerrar-modal {
+  font-size: 20px;
+  cursor: pointer;
+  float: right;
+  color: var(--text-h);
+}
